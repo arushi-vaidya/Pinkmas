@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pinkmas Secret Santa 🎀</title>
+<meta name="claude:search" content="A pink Christmas (Pinkmas) themed Secret Santa page for a small friend group. Each person picks their name, enters a personal password, taps a gift box, and sees who they are gifting. Event on 19 December 2026 at Toit. Soft pink gradients, falling snow, confetti.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#ffe3ef;--bg2:#ffb3d1;--card:rgba(255,255,255,.72);--ink:#7a1f4d;--soft:#b04d84;--hot:#ff4f9a;--btn:#ff4f9a;--btnt:#fff;--box:#ff6fb1;--lid:#ff8cc1;--rib:#fff3f8;--shadow:rgba(214,60,130,.28);--field:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2b1020;--bg2:#5b1d3f;--card:rgba(255,255,255,.09);--ink:#ffd9ea;--soft:#ffa6cf;--hot:#ff7ab8;--btn:#ff6fb1;--btnt:#2b1020;--shadow:rgba(0,0,0,.45);--field:rgba(255,255,255,.12)}}
+:root[data-theme="dark"]{--bg1:#2b1020;--bg2:#5b1d3f;--card:rgba(255,255,255,.09);--ink:#ffd9ea;--soft:#ffa6cf;--hot:#ff7ab8;--btn:#ff6fb1;--btnt:#2b1020;--shadow:rgba(0,0,0,.45);--field:rgba(255,255,255,.12)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;font-family:'Quicksand',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden;display:flex;justify-content:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#snow i{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite;font-style:normal}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main{position:relative;width:100%;max-width:460px;padding:28px 20px 40px;text-align:center;z-index:1}
+h1{font-family:'Pacifico',cursive;font-weight:400;font-size:44px;line-height:1.1;margin:8px 0 4px;color:var(--hot);text-shadow:0 3px 0 rgba(255,255,255,.5)}
+.sub{margin:0 0 18px;color:var(--soft);font-weight:700}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.chip{background:var(--card);backdrop-filter:blur(8px);padding:7px 14px;border-radius:99px;font-weight:700;font-size:14px;box-shadow:0 4px 14px var(--shadow)}
+.card{background:var(--card);backdrop-filter:blur(10px);border-radius:26px;padding:22px 16px;box-shadow:0 12px 34px var(--shadow);border:1.5px solid rgba(255,255,255,.5)}
+.card h2{margin:0 0 14px;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.name{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;text-transform:capitalize;color:var(--ink);background:var(--card);border-radius:20px;padding:16px 8px;box-shadow:0 5px 14px var(--shadow);transition:transform .15s,background .15s}
+.name:hover,.name:active{transform:translateY(-3px) scale(1.04);background:var(--btn);color:var(--btnt)}
+.name b{display:block;width:44px;height:44px;line-height:44px;margin:0 auto 8px;border-radius:50%;background:linear-gradient(135deg,#ff9ec9,#ff4f9a);color:#fff;font-size:20px}
+.name:last-child{grid-column:1/-1}
+.screen{display:none;animation:pop .45s ease}.screen.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.pw{width:100%;font:inherit;font-weight:700;font-size:18px;text-align:center;color:var(--ink);background:var(--field);border:2px solid var(--hot);border-radius:99px;padding:13px 16px;outline:none;margin-top:6px}
+.pw.bad{animation:shake .4s}
+.err{min-height:22px;margin:8px 0 0;color:var(--hot);font-weight:700}
+.gift{width:180px;height:190px;position:relative;margin:18px auto 8px;cursor:pointer;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.box{position:absolute;bottom:0;left:12px;right:12px;height:112px;background:var(--box);border-radius:12px;box-shadow:0 10px 20px var(--shadow)}
+.box::before,.lid::before{content:"";position:absolute;left:50%;width:28px;transform:translateX(-50%);top:0;bottom:0;background:var(--rib);opacity:.95}
+.lid{position:absolute;top:36px;left:0;right:0;height:46px;background:var(--lid);border-radius:12px;transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .8s;z-index:2}
+.bow{position:absolute;top:-38px;left:50%;transform:translateX(-50%);font-size:52px;line-height:1}
+.gift.open{animation:none}.gift.open .lid{transform:translateY(-90px) rotate(-16deg);opacity:0}
+.gift.open .box{animation:shake .5s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:16px;background:var(--btn);color:var(--btnt);padding:13px 26px;border-radius:99px;box-shadow:0 6px 16px var(--shadow);margin-top:10px}
+.link{background:none;border:0;font:inherit;font-weight:700;color:var(--soft);cursor:pointer;margin-top:14px;text-decoration:underline}
+.hint{color:var(--soft);font-weight:700;margin:6px 0 0}
+.who{font-family:'Pacifico',cursive;font-size:56px;color:var(--hot);margin:10px 0;text-transform:capitalize;text-shadow:0 3px 0 rgba(255,255,255,.5);animation:zoom .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes zoom{from{transform:scale(.2) rotate(-10deg);opacity:0}}
+.ev{margin-top:22px;font-size:14px;color:var(--soft);font-weight:700}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
+.c{position:absolute;left:50%;top:48%;width:10px;height:14px;border-radius:3px;animation:fly 1.5s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="snow"></div><div id="fx"></div>
+<main>
+  <h1>Pinkmas 🎀</h1>
+  <p class="sub">Secret Santa</p>
+  <div class="chips"><span class="chip">📅 19 Dec 2026</span><span class="chip">🍺 Toit</span><span class="chip">💸 Budget ₹500</span></div>
+
+  <section class="screen on card" id="s1">
+    <h2>First things first, who are you?</h2>
+    <div class="grid" id="names"></div>
+  </section>
+
+  <section class="screen card" id="s2">
+    <h2 id="hi"></h2>
+    <div id="lock">
+      <p class="hint">Enter your secret password 🔐</p>
+      <input class="pw" id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="password">
+      <p class="err" id="err"></p>
+      <button class="btn" id="go">Unlock 💖</button>
+    </div>
+    <div id="gw" hidden>
+      <div class="gift" id="gift"><div class="lid"><div class="bow">🎀</div></div><div class="box"></div></div>
+      <p class="hint">Tap the gift to find out who you’re gifting ✨</p>
+    </div>
+    <button class="link" id="back">not me, go back</button>
+  </section>
+
+  <section class="screen card" id="s3">
+    <h2>You’re Santa for…</h2>
+    <div class="who" id="who"></div>
+    <p class="hint">Shhh 🤫 keep it a secret till Toit!<br>Budget: ₹500 🎁</p>
+    <button class="btn" id="hide">Hide screen 🙈</button>
+  </section>
+
+  <p class="ev">See you at Toit on 19th December 💕</p>
+</main>
+<script>
+const E={"arushi": "CAdTDRURG10=", "ashmit": "CRlVEgYMSg4b", "anirudh": "DARZCBRZDQ==", "yatin": "HBtbExgECFwH", "gunn": "DR5YGw0RDhs="},P=Object.keys(E).sort();
+function dec(n,pw){try{const s=atob(E[n]);let o="";for(let i=0;i<s.length;i++)o+=String.fromCharCode(s.charCodeAt(i)^pw.charCodeAt(i%pw.length));return o.startsWith("ok:")?o.slice(3):null}catch(e){return null}}
+const $=id=>document.getElementById(id),cap=s=>s[0].toUpperCase()+s.slice(1);
+let me=null,res=null,opened=false;
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id))}
+$('names').innerHTML=P.map(n=>`<button class="name" data-n="${n}"><b>${n[0].toUpperCase()}</b>${n}</button>`).join("");
+$('names').onclick=e=>{const b=e.target.closest('.name');if(b)pick(b.dataset.n)};
+function pick(n){me=n;res=null;opened=false;$('hi').textContent="Hi "+cap(n)+"! 💗";$('pw').value="";$('err').textContent="";
+  $('lock').hidden=false;$('gw').hidden=true;$('back').hidden=false;$('gift').classList.remove('open');show('s2');setTimeout(()=>$('pw').focus(),200)}
+function unlock(){const r=dec(me,$('pw').value.trim().toLowerCase());
+  if(r){res=r;$('lock').hidden=true;$('gw').hidden=false;burst()}
+  else{$('err').textContent="Oops, wrong password 🙈";const p=$('pw');p.classList.remove('bad');void p.offsetWidth;p.classList.add('bad')}}
+$('go').onclick=unlock;$('pw').onkeydown=e=>{if(e.key==="Enter")unlock()};
+$('back').onclick=()=>{me=res=null;show('s1')};
+$('gift').onclick=()=>{if(opened||!res)return;opened=true;$('gift').classList.add('open');$('back').hidden=true;burst();
+  setTimeout(()=>{$('who').textContent=res;show('s3');burst()},900)};
+$('hide').onclick=()=>{me=res=null;show('s1')};
+function burst(){const f=$('fx'),cols=['#ff4f9a','#ff9ec9','#fff','#ffd36e','#ff6fb1'];
+  for(let i=0;i<46;i++){const c=document.createElement('span');c.className='c';const a=Math.random()*6.28,d=120+Math.random()*220;
+    c.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-60}px;--r:${Math.random()*720}deg;background:${cols[i%5]}`;f.appendChild(c);setTimeout(()=>c.remove(),1600)}}
+const sn=$('snow');for(let i=0;i<32;i++){const s=document.createElement('i');s.textContent=i%4?'❄':'🎀';
+  s.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*16}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s`;sn.appendChild(s)}
+</script>
+</body>
+</html>
